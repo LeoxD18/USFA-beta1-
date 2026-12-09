@@ -1,0 +1,58 @@
+CAMPUS DIGITAL - Plataforma de información y orientación universitaria
+Grupo 1 - USFA, sede Tupiza - Desarrollo de Habilidades Digitales y Proyectos (2026)
+=====================================================================
+
+QUÉ HAY EN ESTA CARPETA
+-----------------------
+usfa 2026/
+├── index.html     -> Contenido y estructura de la página (HTML).
+├── css/
+│   └── styles.css -> Diseño: colores, letras, tamaños y adaptación al celular (CSS).
+├── js/
+│   ├── app.js     -> Funciones principales: menú, buscador, actividades, horarios,
+│   │                 trámites y servicios (JavaScript).
+│   └── pagos.js   -> Pantalla de demostración de pagos y solicitudes (JavaScript).
+└── LEEME.txt      -> Este archivo.
+
+No necesita instalar nada. Las carpetas css y js deben quedarse junto a
+index.html; si se mueven, la página pierde el diseño o las funciones.
+
+CÓMO VERLA EN TU COMPUTADORA
+----------------------------
+Doble clic en index.html. Se abre en tu navegador (Chrome, Edge, Firefox).
+Necesita Internet solo para cargar el tipo de letra; sin Internet también funciona.
+
+CÓMO SUBIRLA A INTERNET GRATIS (para tener un link propio)
+----------------------------------------------------------
+Opción 1: Netlify Drop (la más fácil, unos 2 minutos)
+  1. Entra a https://app.netlify.com/drop
+  2. Arrastra ESTA CARPETA completa ("usfa 2026") a la página.
+  3. Te da un link al instante. Para que no se borre en una hora,
+     crea una cuenta gratis (puede ser con tu Gmail) cuando te lo pida.
+  4. En "Site configuration" > "Change site name" le puedes poner un
+     nombre, por ejemplo: campus-digital-usfa (si está libre).
+
+Opción 2: GitHub Pages (un poco más larga, queda en tu cuenta)
+  1. Crea una cuenta en https://github.com
+  2. Crea un repositorio nuevo, público, por ejemplo "campus-digital".
+  3. "Add file" > "Upload files" > arrastra index.html y las carpetas css y js
+     (todo junto) > "Commit changes".
+  4. Settings > Pages > Branch: main > carpeta / (root) > Save.
+  5. En unos minutos el link aparece arriba en esa misma página.
+
+Cuando tengan el link, pueden ponerlo en el Anexo 2 del informe.
+
+CÓMO CAMBIAR LOS DATOS (para poner información real de Tupiza)
+---------------------------------------------------------------
+Abre js/app.js con el Bloc de notas o Visual Studio Code y busca:
+  "datos de ejemplo"  -> ahí están EVENTS (actividades), SCHED (horarios),
+                         TRAMITES (trámites) y SERV (servicios).
+En js/pagos.js, busca "const pays" -> los pagos de la pantalla de demostración.
+Cambia solo los textos entre comillas y guarda. Recarga el navegador.
+
+IMPORTANTE
+----------
+- Es un prototipo con DATOS DE EJEMPLO. No es un sitio oficial de la USFA.
+- La sección "Pagos" es solo una DEMOSTRACIÓN: no cobra nada, el código QR
+  no es válido y no pide datos bancarios. No la presenten como un sistema
+  de pago real.

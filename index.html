@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Digital · USFA Tupiza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Campus Digital · Plataforma de información y orientación universitaria
+  Prototipo del Grupo 1 · USFA, sede Tupiza · Desarrollo de Habilidades Digitales y Proyectos (2026)
+  Estructura: index.html (contenido) · css/styles.css (diseño) · js/app.js y js/pagos.js (funciones).
+  Los datos son de ejemplo: están en js/app.js, sección "datos de ejemplo".
+-->
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app">
+<aside class="side" aria-label="Menú">
+  <div class="brand"><div class="logo">CD</div><div><b>Campus Digital</b><small>USFA Tupiza · Beta 2</small></div></div>
+  <nav id="sideNav"></nav>
+  <p class="beta">Prototipo del Grupo 1, sede Tupiza. No es un sitio oficial de la USFA; los datos son de ejemplo.</p>
+</aside>
+<main class="main">
+
+<!-- ===== INICIO ===== -->
+<section class="view" id="v-inicio">
+  <div class="top"><div><h1 id="hola">Hola</h1><p>Todo lo de la universidad, en un solo lugar.</p></div><span class="sample">Datos de ejemplo</span></div>
+  <div class="hero">
+    <h2>¿Qué necesitas averiguar hoy?</h2>
+    <p>Busca un trámite, un horario, una actividad o un servicio.</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Ej.: certificado de notas, biblioteca, examen" aria-label="Buscar en Campus Digital" autocomplete="off">
+    </div>
+    <div class="results" id="res" hidden></div>
+  </div>
+  <div class="quick" id="quick"></div>
+  <div class="two">
+    <div class="card"><div class="sec-t"><h3>Próximas actividades</h3><button class="link" data-go="actividades">Ver todas</button></div><div id="nextAct"></div></div>
+    <div class="card"><div class="sec-t"><h3>Mis guardados</h3></div><div id="saved"></div></div>
+  </div>
+</section>
+
+<!-- ===== ACTIVIDADES ===== -->
+<section class="view" id="v-actividades">
+  <div class="top"><div><h1>Actividades</h1><p>Fechas académicas, eventos y avisos.</p></div><span class="sample">Datos de ejemplo</span></div>
+  <div class="filters" id="fil"></div>
+  <div class="card" id="evList"></div>
+</section>
+
+<!-- ===== HORARIOS ===== -->
+<section class="view" id="v-horarios">
+  <div class="top"><div><h1>Horarios</h1><p>Elige tu carrera y semestre.</p></div><span class="sample">Datos de ejemplo</span></div>
+  <div class="pick">
+    <label>Carrera<select id="car"></select></label>
+    <label>Semestre<select id="sem"></select></label>
+  </div>
+  <div class="card"><div class="week" id="week"></div></div>
+</section>
+
+<!-- ===== TRÁMITES ===== -->
+<section class="view" id="v-tramites">
+  <div class="top"><div><h1>Trámites</h1><p>Requisitos y pasos, sin dar vueltas. Marca lo que ya tienes.</p></div><span class="sample">Datos de ejemplo</span></div>
+  <div class="card" id="trList"></div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section class="view" id="v-servicios">
+  <div class="top"><div><h1>Servicios</h1><p>Dónde está cada oficina y cuándo atiende.</p></div><span class="sample">Datos de ejemplo</span></div>
+  <div class="grid" id="svList"></div>
+</section>
+
+<!-- ===== PAGOS Y SOLICITUDES (DEMOSTRACIÓN) ===== -->
+<section class="view" id="v-pagos">
+  <div class="top"><div><h1>Pagos y solicitudes</h1><p>Paga con QR y pide tus documentos sin hacer fila.</p></div><span class="sample">Simulación</span></div>
+  <div class="demo-banner" role="note"><span>⚠️</span><div><b>Pantalla de demostración</b>Muestra cómo funcionaría a futuro si la USFA lo autoriza. No se cobra nada, el código QR no es válido y no se piden datos bancarios.</div></div>
+  <div class="pay-grid">
+    <div class="card">
+      <div class="sec-t"><h3>Pagos pendientes</h3></div>
+      <div id="payList"></div>
+      <div class="qrbox" id="qrBox" aria-live="polite">
+        <div class="qr" id="qrDemo" aria-label="Código QR de demostración, no válido"></div>
+        <b id="qrTitle">Escanea con la app de tu banco</b>
+        <p style="margin:6px 0 12px;color:var(--soft);font-size:14px">En la versión real, este QR lo generaría la universidad.</p>
+        <button class="btn pri" id="qrDone">Simular pago realizado</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-t"><h3>Solicitar un documento</h3></div>
+      <p style="margin:0;color:var(--soft);font-size:14px">Pídelo desde aquí y ve a recogerlo solo cuando esté listo.</p>
+      <div class="req-form">
+        <select id="docSel" aria-label="Documento"><option>Certificado de notas</option><option>Certificado de alumno regular</option><option>Kárdex académico</option></select>
+        <button class="btn pri" id="docBtn">Solicitar</button>
+      </div>
+      <div id="docState" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<nav class="bottom" id="botNav" aria-label="Menú"></nav>
+
+<script src="js/app.js"></script>
+<script src="js/pagos.js"></script>
+</body>
+</html>
